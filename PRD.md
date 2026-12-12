@@ -26,6 +26,16 @@ You type a city, and Weather Buddy shows the weather there and tells you what to
 - **F2 update, feels like as prominent as the temperature:** the actual temperature and the "feels like" temperature are shown side by side, at the same large size. Feels like drives the clothing choice, while the actual temperature is what people use to understand the weather, so both matter equally.
 - **F6 update, easier switch:** clicking anywhere on the °C/°F switch, on either side, flips to the other unit.
 
+**Version 2.2 (style options)**
+- **F11. Style switcher:** a row of small coloured dots near the bottom of the page, one for each style. Clicking a dot changes the whole look of the app straight away, and the name of the current style is shown next to the dots. The app remembers the choice. The styles are:
+  - **Teal** (the default): the teal-and-green look described under "Look and feel".
+  - **Dark:** deep teal-charcoal background, dark cards and light text, like iPhone dark mode.
+  - **Pastel:** light mint-to-peach background, white cards and gentle shadows.
+  - **Sunset:** plum-to-coral-to-orange background with cream cards.
+  - **Mono:** plain light grey and white, black text, flat cards with thin borders.
+  - **Crazy:** very bright, cartoon-style colours with thick black outlines and chunky shadows, just for fun. It still uses the system font (no cartoon fonts).
+- Every style keeps the same layout, keeps the outfit advice as the star, and keeps good text contrast.
+
 **Version 3 (nice to have)**
 - **F8. Use my location:** a button that shows the weather where you are (with your permission).
 - **F9. Outfit tips for each day** of the 7-day forecast.
@@ -36,9 +46,11 @@ You type a city, and Weather Buddy shows the weather there and tells you what to
 - Two lookups: first, the **Open-Meteo geocoding service** turns the city name into a location (latitude and longitude); then, the **Open-Meteo forecast service** returns current conditions and the daily forecast for that location.
 - Open-Meteo describes the weather with a number code; the app turns each code into a short description and an emoji.
 - If a search matches several places with the same name, use the first (most likely) result and show its country so the user can tell.
-- Saved on the user's own computer only (browser storage): recent cities and the °C/°F choice. Nothing is sent anywhere else.
+- Saved on the user's own computer only (browser storage): recent cities, the °C/°F choice and the chosen style. Nothing is sent anywhere else.
 
 ## Look and feel
+This describes the default **Teal** style. The other styles from F11 change the colours and some details (shadows, borders, corner roundness), but keep the same layout, font and spirit.
+
 - **Feel:** modern and warm, a bit like a native iPhone app. Clean, friendly, uncluttered, one screen, centred on the page.
 - **Colours:** teal and green as the main colours (e.g. a soft teal-to-green background, deeper teal for buttons and highlights), with warm off-white cards. Keep it calm, not neon.
 - **iPhone-style details:** rounded cards with soft shadows, generous spacing, a rounded search bar, and a pill-shaped °C/°F switch like an iPhone toggle.
@@ -73,3 +85,5 @@ Version 1 is done when all of these pass by hand:
 7. Open it on a phone-sized window: everything is readable without zooming or scrolling sideways.
 
 For Version 2, also check: the 7-day forecast shows seven days with lows and highs; the °C/°F switch changes every temperature and is remembered after reopening; recent cities appear, are clickable, and survive reopening the app.
+
+For Version 2.2, also check: there are six style dots; clicking each one changes the look straight away, and the style name updates; every style is easy to read (including error messages and the 7-day forecast) on a phone-sized window; the chosen style is still there after closing and reopening the app; with nothing saved yet, the app opens in Teal.

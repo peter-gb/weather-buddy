@@ -105,6 +105,19 @@
 
     </section>
 
+    <!-- F11: Style switcher. Each dot switches the whole app to that style. -->
+    <nav class="style-picker" aria-label="App style">
+      <span>Style: <span id="style-name">Teal</span></span>
+      <div class="style-dots">
+        <button type="button" class="style-dot" data-style="teal" aria-label="Teal style" title="Teal" aria-pressed="true"></button>
+        <button type="button" class="style-dot" data-style="dark" aria-label="Dark style" title="Dark" aria-pressed="false"></button>
+        <button type="button" class="style-dot" data-style="pastel" aria-label="Pastel style" title="Pastel" aria-pressed="false"></button>
+        <button type="button" class="style-dot" data-style="sunset" aria-label="Sunset style" title="Sunset" aria-pressed="false"></button>
+        <button type="button" class="style-dot" data-style="mono" aria-label="Mono style" title="Mono" aria-pressed="false"></button>
+        <button type="button" class="style-dot" data-style="crazy" aria-label="Crazy style" title="Crazy" aria-pressed="false"></button>
+      </div>
+    </nav>
+
     <footer class="footer">
       Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
     </footer>

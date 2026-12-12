@@ -1,21 +1,39 @@
 /* =========================================================
    Weather Buddy styles
-   Colours live in the variables below, so they're easy to tweak.
+
+   How the style options work (F11):
+   - Every colour, shadow and border is a variable in the
+     ":root" block just below. That block IS the default
+     "Teal" style.
+   - Each other style (Dark, Pastel, Sunset, Mono, Crazy) is a
+     short block further down that swaps some of those values.
+   - app.js picks a style by setting data-style="..." on the
+     <html> tag, e.g. <html data-style="dark">.
    ========================================================= */
 
 :root {
-  /* Teal and green palette */
-  --teal-900: #134e4a;
-  --teal-700: #0f766e;
-  --teal-600: #0d9488;
-  --green-600: #2f9e6b;
-  --teal-tint: #e3f3ef;      /* soft teal for small tiles */
+  /* Page background, and text/icons sitting directly on it */
+  --bg: linear-gradient(165deg, #0f766e 0%, #0d9488 45%, #2f9e6b 100%);
+  --on-bg: #ffffff;                       /* title, "Recent", footer */
+  --on-bg-soft: rgba(255, 255, 255, 0.2); /* see-through pill behind °C/°F */
+  --focus: #ffffff;                       /* keyboard focus ring on the background */
 
-  /* Warm neutrals */
+  /* Cards */
   --card: #fffaf3;           /* warm off-white card */
+  --chip: rgba(255, 250, 243, 0.9); /* recent-city buttons */
   --text: #1f2d2b;           /* main text, dark teal-grey */
   --text-muted: #5a6b67;     /* secondary text */
-  --white: #ffffff;
+  --card-border: none;       /* outline around cards (none for Teal) */
+
+  /* Highlights */
+  --accent: #0f766e;         /* Search button */
+  --accent-hover: #134e4a;   /* Search button when hovered */
+  --on-accent: #ffffff;      /* text on the Search button */
+  --accent-text: #0f766e;    /* small coloured labels, e.g. "WHAT TO WEAR" */
+  --strong-text: #134e4a;    /* darker coloured text, e.g. city buttons */
+  --highlight: #2f9e6b;      /* stripe on the outfit card, end of forecast bar */
+  --tint: #e3f3ef;           /* soft tiles: humidity / wind / rain */
+  --line: rgba(15, 118, 110, 0.15); /* thin dividing lines */
 
   /* Error message colours (warm, gentle) */
   --error-bg: #fff3e6;
@@ -25,11 +43,141 @@
   --radius-card: 22px;
   --radius-pill: 999px;
   --shadow: 0 8px 24px rgba(10, 60, 55, 0.18);
+  --shadow-small: 0 2px 6px rgba(10, 60, 55, 0.2);
 
   /* System font: San Francisco on Apple devices, Segoe UI on Windows */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
+
+
+/* =========================================================
+   The other styles (F11). Each one only changes variables,
+   except Crazy, which adds a few extra fun touches at the end.
+   ========================================================= */
+
+/* ---------- Dark: like iPhone dark mode ---------- */
+[data-style="dark"] {
+  --bg: linear-gradient(165deg, #0b1716 0%, #10302c 55%, #143a2c 100%);
+  --on-bg: #eef6f4;
+  --on-bg-soft: rgba(255, 255, 255, 0.12);
+  --focus: #5eead4;
+  --card: #1b2725;
+  --chip: #22322f;
+  --text: #eef6f4;
+  --text-muted: #a3b8b3;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --on-accent: #062421;
+  --accent-text: #5eead4;
+  --strong-text: #99f6e4;
+  --highlight: #34d399;
+  --tint: #263a37;
+  --line: rgba(255, 255, 255, 0.1);
+  --error-bg: #3b2a17;
+  --error-text: #ffd8a8;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-small: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Pastel: light mint and peach ---------- */
+[data-style="pastel"] {
+  --bg: linear-gradient(165deg, #cdeee0 0%, #e6f4ea 45%, #ffe1cf 100%);
+  --on-bg: #24443d;
+  --on-bg-soft: rgba(255, 255, 255, 0.6);
+  --focus: #2f7f69;
+  --card: #ffffff;
+  --chip: rgba(255, 255, 255, 0.85);
+  --text: #24342f;
+  --text-muted: #5d6f69;
+  --accent: #2f7f69;
+  --accent-hover: #1f5f4e;
+  --on-accent: #ffffff;
+  --accent-text: #2f7f69;
+  --strong-text: #1f5f4e;
+  --highlight: #f4a07c;
+  --tint: #eef8f3;
+  --line: rgba(47, 127, 105, 0.15);
+  --shadow: 0 8px 24px rgba(90, 120, 110, 0.14);
+  --shadow-small: 0 2px 6px rgba(90, 120, 110, 0.15);
+}
+
+/* ---------- Sunset: plum, coral and orange ---------- */
+[data-style="sunset"] {
+  --bg: linear-gradient(165deg, #5b1f4f 0%, #b83e45 55%, #c2410c 100%);
+  --on-bg: #ffffff;
+  --on-bg-soft: rgba(255, 255, 255, 0.2);
+  --focus: #ffffff;
+  --card: #fff6e8;
+  --chip: rgba(255, 246, 232, 0.92);
+  --text: #2e1a12;
+  --text-muted: #6e5246;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --on-accent: #ffffff;
+  --accent-text: #b4400f;
+  --strong-text: #7c2d12;
+  --highlight: #f59e0b;
+  --tint: #ffe8cc;
+  --line: rgba(154, 52, 18, 0.15);
+  --shadow: 0 8px 24px rgba(60, 15, 30, 0.3);
+  --shadow-small: 0 2px 6px rgba(60, 15, 30, 0.25);
+}
+
+/* ---------- Mono: plain, flat, black and white ---------- */
+[data-style="mono"] {
+  --bg: #f4f4f5;
+  --on-bg: #18181b;
+  --on-bg-soft: #e4e4e7;
+  --focus: #18181b;
+  --card: #ffffff;
+  --chip: #ffffff;
+  --text: #18181b;
+  --text-muted: #5f5f66;
+  --card-border: 1px solid #dcdce0;
+  --accent: #18181b;
+  --accent-hover: #3f3f46;
+  --on-accent: #ffffff;
+  --accent-text: #52525b;
+  --strong-text: #18181b;
+  --highlight: #18181b;
+  --tint: #f4f4f5;
+  --line: #e4e4e7;
+  --radius-card: 12px;
+  --shadow: none;
+  --shadow-small: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Crazy: bright cartoon fun ---------- */
+[data-style="crazy"] {
+  /* Bright polka dots on a pink-to-yellow background */
+  --bg:
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 6px, transparent 7px) 0 0 / 34px 34px,
+    linear-gradient(165deg, #ff3ea5 0%, #ffb800 55%, #00d1ff 100%);
+  --on-bg: #111111;
+  --on-bg-soft: #ffffff;
+  --focus: #111111;
+  --card: #ffffff;
+  --chip: #fff35c;
+  --text: #111111;
+  --text-muted: #3a3a3a;
+  --card-border: 3px solid #111111;
+  --accent: #7c3aed;
+  --accent-hover: #5b21b6;
+  --on-accent: #ffffff;
+  --accent-text: #d6006f;
+  --strong-text: #111111;
+  --highlight: #00c853;
+  --tint: #c8f7ff;
+  --line: #111111;
+  --error-bg: #ffe066;
+  --error-text: #111111;
+  --radius-card: 28px;
+  /* Chunky "sticker" shadows with no blur */
+  --shadow: 6px 6px 0 #111111;
+  --shadow-small: 3px 3px 0 #111111;
+}
+
 
 /* ---------- Basics ---------- */
 
@@ -54,7 +202,7 @@ body {
   font-style: normal;
   color: var(--text);
   line-height: 1.45;
-  background: linear-gradient(165deg, var(--teal-700) 0%, var(--teal-600) 45%, var(--green-600) 100%);
+  background: var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -72,7 +220,7 @@ body {
 /* ---------- Header ---------- */
 
 .app-header {
-  color: var(--white);
+  color: var(--on-bg);
   padding: 4px 4px 0;
   display: flex;
   align-items: flex-start;
@@ -88,20 +236,20 @@ body {
   flex-shrink: 0;
   margin-top: 6px;
   padding: 3px;
-  border: none;
-  background: rgba(255, 255, 255, 0.2);
+  border: var(--card-border);
+  background: var(--on-bg-soft);
   border-radius: var(--radius-pill);
   font: inherit;
   cursor: pointer;
 }
 
 .unit-switch:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 .unit-option {
-  color: var(--white);
+  color: var(--on-bg);
   font-size: 0.95rem;
   font-weight: 600;
   padding: 6px 12px;
@@ -112,8 +260,8 @@ body {
 /* The unit currently in use */
 .unit-option.is-active {
   background: var(--card);
-  color: var(--teal-900);
-  box-shadow: 0 2px 6px rgba(10, 60, 55, 0.2);
+  color: var(--strong-text);
+  box-shadow: var(--shadow-small);
 }
 
 .app-header h1 {
@@ -136,6 +284,7 @@ body {
   gap: 8px;
   padding: 6px;
   background: var(--card);
+  border: var(--card-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow);
 }
@@ -160,8 +309,8 @@ body {
   border: none;
   border-radius: var(--radius-pill);
   padding: 10px 20px;
-  background: var(--teal-700);
-  color: var(--white);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -170,7 +319,7 @@ body {
 }
 
 .search button:hover {
-  background: var(--teal-900);
+  background: var(--accent-hover);
 }
 
 .search button:active {
@@ -184,12 +333,12 @@ body {
 
 /* Clear focus ring for keyboard users */
 .search:focus-within {
-  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 .search button:focus-visible {
-  outline: 3px solid var(--teal-900);
+  outline: 3px solid var(--strong-text);
   outline-offset: 2px;
 }
 
@@ -204,7 +353,7 @@ body {
 }
 
 .recent-label {
-  color: var(--white);
+  color: var(--on-bg);
   font-size: 0.85rem;
   font-weight: 600;
   opacity: 0.9;
@@ -217,11 +366,11 @@ body {
 }
 
 .recent-city {
-  border: none;
+  border: var(--card-border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
-  background: rgba(255, 250, 243, 0.9);
-  color: var(--teal-900);
+  background: var(--chip);
+  color: var(--strong-text);
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -234,7 +383,7 @@ body {
 }
 
 .recent-city:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -244,7 +393,8 @@ body {
   margin: 0;
   padding: 14px 18px;
   border-radius: 16px;
-  background: rgba(255, 250, 243, 0.92);
+  background: var(--card);
+  border: var(--card-border);
   color: var(--text);
   font-size: 1rem;
   font-weight: 500;
@@ -268,6 +418,7 @@ body {
 
 .card {
   background: var(--card);
+  border: var(--card-border);
   border-radius: var(--radius-card);
   padding: 20px;
   box-shadow: var(--shadow);
@@ -279,13 +430,13 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--teal-700);
+  color: var(--accent-text);
 }
 
 /* ---------- Outfit advice (F3), the biggest thing on screen ---------- */
 
 .outfit-card {
-  border-top: 6px solid var(--green-600);
+  border-top: 6px solid var(--highlight);
 }
 
 .outfit-emoji {
@@ -351,7 +502,7 @@ body {
 
 /* Thin line between the two temperatures */
 .temp-block + .temp-block {
-  border-left: 1px solid rgba(15, 118, 110, 0.18);
+  border-left: 1px solid var(--line);
   padding-left: 16px;
 }
 
@@ -381,7 +532,7 @@ body {
 }
 
 .detail {
-  background: var(--teal-tint);
+  background: var(--tint);
   border-radius: 14px;
   padding: 10px 8px;
   text-align: center;
@@ -390,7 +541,7 @@ body {
 .detail dt {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--teal-900);
+  color: var(--strong-text);
 }
 
 .detail dd {
@@ -415,7 +566,7 @@ body {
   align-items: center;
   gap: 8px;
   padding: 10px 0;
-  border-top: 1px solid rgba(15, 118, 110, 0.12);
+  border-top: 1px solid var(--line);
 }
 
 .forecast-day:first-child {
@@ -441,7 +592,7 @@ body {
 .forecast-rain {
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--teal-600);
+  color: var(--accent-text);
 }
 
 .forecast-low,
@@ -460,7 +611,7 @@ body {
   position: relative;
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--teal-tint);
+  background: var(--tint);
 }
 
 .forecast-bar-fill {
@@ -469,20 +620,117 @@ body {
   bottom: 0;
   min-width: 6px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--teal-600), var(--green-600));
+  background: linear-gradient(90deg, var(--accent), var(--highlight));
 }
+
+/* ---------- Style switcher (F11): a row of coloured dots ---------- */
+
+.style-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--on-bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.style-dots {
+  display: flex;
+  gap: 8px;
+}
+
+/* One round dot. Its colours preview the style it switches to. */
+.style-dot {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.style-dot:hover {
+  transform: scale(1.1);
+}
+
+/* The dot for the style that's in use gets a ring around it */
+.style-dot[aria-pressed="true"] {
+  outline: 3px solid var(--on-bg);
+  outline-offset: 2px;
+}
+
+.style-dot:focus-visible {
+  outline: 3px dashed var(--focus);
+  outline-offset: 3px;
+}
+
+/* Fixed preview colours for each dot (these don't change with the style) */
+.style-dot[data-style="teal"]   { background: linear-gradient(135deg, #0f766e, #2f9e6b); }
+.style-dot[data-style="dark"]   { background: linear-gradient(135deg, #0b1716, #2dd4bf); }
+.style-dot[data-style="pastel"] { background: linear-gradient(135deg, #cdeee0, #ffe1cf); }
+.style-dot[data-style="sunset"] { background: linear-gradient(135deg, #5b1f4f, #c2410c); }
+.style-dot[data-style="mono"]   { background: linear-gradient(135deg, #ffffff 50%, #18181b 50%); }
+.style-dot[data-style="crazy"]  { background: conic-gradient(#ff3ea5, #ffb800, #00d1ff, #7c3aed, #ff3ea5); }
 
 /* ---------- Footer ---------- */
 
 .footer {
   text-align: center;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-bg);
+  opacity: 0.85;
 }
 
 .footer a {
-  color: var(--white);
+  color: var(--on-bg);
 }
+
+
+/* =========================================================
+   Crazy mode extras: things variables alone can't do
+   ========================================================= */
+
+/* Extra-chunky title and text */
+[data-style="crazy"] .app-header h1 {
+  font-weight: 900;
+  text-shadow: 3px 3px 0 #ffffff;
+}
+
+[data-style="crazy"] .outfit-advice,
+[data-style="crazy"] .temperature,
+[data-style="crazy"] .place-name {
+  font-weight: 800;
+}
+
+/* Cards look like slightly wonky stickers */
+[data-style="crazy"] .outfit-card   { transform: rotate(-1.2deg); }
+[data-style="crazy"] .weather-card  { transform: rotate(0.8deg); }
+[data-style="crazy"] .forecast-card { transform: rotate(-0.6deg); }
+
+/* Outlined tiles and a thick outfit stripe */
+[data-style="crazy"] .detail {
+  border: 2px solid #111111;
+}
+
+[data-style="crazy"] .outfit-card {
+  border-top-width: 10px;
+  border-top-color: #00c853;
+}
+
+[data-style="crazy"] .search button {
+  border: 3px solid #111111;
+}
+
+/* The outfit emoji bounces gently */
+[data-style="crazy"] .outfit-emoji {
+  display: inline-block;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
 
 /* ---------- Helpers ---------- */
 
@@ -501,6 +749,11 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
 /* Narrow phones: slightly smaller title so it fits on one line */
 @media (max-width: 400px) {
   .app-header h1 {
@@ -511,9 +764,11 @@ body {
 /* Respect people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   .results { animation: none; }
+  [data-style="crazy"] .outfit-emoji { animation: none; }
   .search button,
   .unit-option,
-  .recent-city { transition: none; }
+  .recent-city,
+  .style-dot { transition: none; }
 }
 
 /* Very narrow phones: shrink the two big temperatures so they fit side by side */

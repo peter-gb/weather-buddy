@@ -1,7 +1,8 @@
 /* =========================================================
-   Weather Buddy: Version 2.1
+   Weather Buddy: Version 2.2
    Type a city, see the weather, get outfit advice,
-   plus a 7-day forecast, a °C/°F switch and recent cities.
+   plus a 7-day forecast, a °C/°F switch, recent cities
+   and a choice of styles.
    ========================================================= */
 
 
@@ -15,7 +16,21 @@ const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const STORAGE_KEYS = {
   unit: "weatherBuddy.unit",
   recentCities: "weatherBuddy.recentCities",
+  style: "weatherBuddy.style",
 };
+
+// The style options (F11): the code name used in style.css, and the name shown on the page
+const STYLES = {
+  teal: "Teal",
+  dark: "Dark",
+  pastel: "Pastel",
+  sunset: "Sunset",
+  mono: "Mono",
+  crazy: "Crazy",
+};
+
+// The style used when nothing has been saved yet
+const DEFAULT_STYLE = "teal";
 
 // How many recent cities to remember
 const MAX_RECENT_CITIES = 5;
@@ -65,6 +80,8 @@ const page = {
   wind: document.getElementById("wind"),
   rainChance: document.getElementById("rain-chance"),
   forecastList: document.getElementById("forecast-list"),
+  styleDots: document.querySelectorAll(".style-dot"),
+  styleName: document.getElementById("style-name"),
 };
 
 
@@ -449,6 +466,17 @@ function showUnit() {
   page.unitSwitch.setAttribute("aria-checked", String(state.unit === "F"));
 }
 
+// Switch the whole page to a style (F11) and mark its dot as chosen
+function showStyle(styleName) {
+  // style.css looks at this to pick the colours, e.g. <html data-style="dark">
+  document.documentElement.dataset.style = styleName;
+  page.styleName.textContent = STYLES[styleName];
+
+  page.styleDots.forEach(function (dot) {
+    dot.setAttribute("aria-pressed", String(dot.dataset.style === styleName));
+  });
+}
+
 
 /* ---------- Actions ---------- */
 
@@ -500,13 +528,33 @@ function handleUnitClick() {
   }
 }
 
+// Runs when the user clicks one of the style dots (F11): switch and remember it
+function handleStyleClick(event) {
+  const styleName = event.currentTarget.dataset.style;
+  save(STORAGE_KEYS.style, styleName);
+  showStyle(styleName);
+}
+
+// Get the saved style, or the default if it's missing or not one we know
+function getSavedStyle() {
+  const saved = loadSaved(STORAGE_KEYS.style, DEFAULT_STYLE);
+  if (Object.hasOwn(STYLES, saved)) {
+    return saved;
+  }
+  return DEFAULT_STYLE;
+}
+
 
 /* ---------- Start-up ---------- */
 
-// Load the saved unit (default °C), show recent cities, and listen for clicks
+// Load the saved style, unit (default °C) and recent cities, then listen for clicks
+showStyle(getSavedStyle());
 state.unit = loadSaved(STORAGE_KEYS.unit, "C") === "F" ? "F" : "C";
 showUnit();
 showRecentCities();
 
 page.form.addEventListener("submit", handleSearch);
 page.unitSwitch.addEventListener("click", handleUnitClick);
+page.styleDots.forEach(function (dot) {
+  dot.addEventListener("click", handleStyleClick);
+});

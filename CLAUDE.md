@@ -41,11 +41,11 @@ Weather Buddy is a small web app: type a city, see the weather, and get advice o
 - Show the city name together with its country from the search result.
 
 ## Look and feel (summary; full details in the PRD)
-- Modern, warm, iPhone-like design in **teal and green**, with warm off-white cards, rounded corners, soft shadows and generous spacing.
+- Modern, warm, iPhone-like design. The default style is **teal and green** (other switchable styles are listed under F11 in the PRD), with warm off-white cards, rounded corners, soft shadows and generous spacing.
 - Font: the system font stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`). **No italics, no cursive or decorative fonts.**
 - The outfit advice is the most prominent thing on the screen.
 - Mobile-first: test at phone width, with no sideways scrolling. Keep text contrast high.
-- Keep colours in CSS variables at the top of `style.css` so they're easy to tweak.
+- Keep colours in CSS variables at the top of `style.css` so they're easy to tweak. Each F11 style only changes those variables (plus a few extras for Crazy mode).
 
 ## Testing
 - There are no automated tests. Check each change by hand using the PRD's "Done when" list.
