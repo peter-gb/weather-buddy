@@ -1,0 +1,522 @@
+/* =========================================================
+   Weather Buddy styles
+   Colours live in the variables below, so they're easy to tweak.
+   ========================================================= */
+
+:root {
+  /* Teal and green palette */
+  --teal-900: #134e4a;
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --green-600: #2f9e6b;
+  --teal-tint: #e3f3ef;      /* soft teal for small tiles */
+
+  /* Warm neutrals */
+  --card: #fffaf3;           /* warm off-white card */
+  --text: #1f2d2b;           /* main text, dark teal-grey */
+  --text-muted: #5a6b67;     /* secondary text */
+  --white: #ffffff;
+
+  /* Error message colours (warm, gentle) */
+  --error-bg: #fff3e6;
+  --error-text: #7a3e00;
+
+  /* Shape and depth */
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow: 0 8px 24px rgba(10, 60, 55, 0.18);
+
+  /* System font: San Francisco on Apple devices, Segoe UI on Windows */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Make sure anything marked "hidden" really is hidden */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-style: normal;
+  color: var(--text);
+  line-height: 1.45;
+  background: linear-gradient(165deg, var(--teal-700) 0%, var(--teal-600) 45%, var(--green-600) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The single column that holds everything */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+  color: var(--white);
+  padding: 4px 4px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- °C / °F switch (F6), iPhone-style pill ---------- */
+
+/* The whole pill is one button */
+.unit-switch {
+  display: flex;
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding: 3px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  cursor: pointer;
+}
+
+.unit-switch:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+.unit-option {
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* The unit currently in use */
+.unit-option.is-active {
+  background: var(--card);
+  color: var(--teal-900);
+  box-shadow: 0 2px 6px rgba(10, 60, 55, 0.2);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+/* ---------- Search bar (F1) ---------- */
+
+.search {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--card);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1.05rem; /* 16px or more stops iPhone zooming in */
+  color: var(--text);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--text-muted);
+}
+
+.search button {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  background: var(--teal-700);
+  color: var(--white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.search button:hover {
+  background: var(--teal-900);
+}
+
+.search button:active {
+  transform: scale(0.97);
+}
+
+.search button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Clear focus ring for keyboard users */
+.search:focus-within {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.search button:focus-visible {
+  outline: 3px solid var(--teal-900);
+  outline-offset: 2px;
+}
+
+/* ---------- Recent cities (F7) ---------- */
+
+.recent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.recent-label {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recent-city {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  background: rgba(255, 250, 243, 0.9);
+  color: var(--teal-900);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.recent-city:hover {
+  background: var(--card);
+}
+
+.recent-city:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* ---------- Loading and error messages (F4) ---------- */
+
+.status {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 250, 243, 0.92);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.status.is-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* ---------- Cards ---------- */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fade-up 0.3s ease;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-700);
+}
+
+/* ---------- Outfit advice (F3), the biggest thing on screen ---------- */
+
+.outfit-card {
+  border-top: 6px solid var(--green-600);
+}
+
+.outfit-emoji {
+  margin: 8px 0 0;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.outfit-advice {
+  margin: 8px 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* ---------- Current weather (F2) ---------- */
+
+.place-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.place-region {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* "☁️ Overcast" line */
+.sky {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.weather-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.description {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Actual and feels-like, two equal columns */
+.temps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+}
+
+.temp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Thin line between the two temperatures */
+.temp-block + .temp-block {
+  border-left: 1px solid rgba(15, 118, 110, 0.18);
+  padding-left: 16px;
+}
+
+.temp-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.temperature {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Three small tiles: humidity, wind, rain */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.detail {
+  background: var(--teal-tint);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.detail dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--teal-900);
+}
+
+.detail dd {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 7-day forecast (F5) ---------- */
+
+.forecast-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+/* One row: day | emoji | low | range bar | high */
+.forecast-day {
+  display: grid;
+  grid-template-columns: 3.4rem 2.4rem 2.6rem 1fr 2.6rem;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.forecast-day:first-child {
+  border-top: none;
+}
+
+.forecast-name {
+  font-weight: 600;
+}
+
+.forecast-sky {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.forecast-emoji {
+  font-size: 1.4rem;
+}
+
+/* Small rain chance under the emoji, like the iPhone weather app */
+.forecast-rain {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--teal-600);
+}
+
+.forecast-low,
+.forecast-high {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-low {
+  color: var(--text-muted);
+}
+
+/* The bar shows where each day's low and high sit within the week */
+.forecast-bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--teal-tint);
+}
+
+.forecast-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--teal-600), var(--green-600));
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer a {
+  color: var(--white);
+}
+
+/* ---------- Helpers ---------- */
+
+/* Hidden on screen but still read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Narrow phones: slightly smaller title so it fits on one line */
+@media (max-width: 400px) {
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .results { animation: none; }
+  .search button,
+  .unit-option,
+  .recent-city { transition: none; }
+}
+
+/* Very narrow phones: shrink the two big temperatures so they fit side by side */
+@media (max-width: 340px) {
+  .temperature { font-size: 2.5rem; }
+}

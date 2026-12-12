@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>Weather Buddy</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" means the script runs after the page has loaded -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <!-- Title at the top, with the °C / °F switch on the right -->
+    <header class="app-header">
+      <div>
+        <h1>Weather Buddy</h1>
+        <p class="tagline">What should I wear today?</p>
+      </div>
+
+      <!-- F6: °C / °F switch. One button: clicking anywhere on it flips the unit. -->
+      <button type="button" id="unit-switch" class="unit-switch" role="switch" aria-checked="false" aria-label="Show temperatures in Fahrenheit">
+        <span class="unit-option is-active" data-unit="C">°C</span>
+        <span class="unit-option" data-unit="F">°F</span>
+      </button>
+    </header>
+
+    <!-- F1: City search. Pressing Enter or the button submits the form. -->
+    <form id="search-form" class="search" role="search">
+      <label for="city-input" class="visually-hidden">City name</label>
+      <input
+        id="city-input"
+        type="search"
+        placeholder="Search a city"
+        autocomplete="off"
+        enterkeyhint="search"
+      >
+      <button id="search-button" type="submit">Search</button>
+    </form>
+
+    <!-- F7: Recent cities. Buttons are added by app.js. -->
+    <nav id="recent" class="recent" aria-label="Recent cities" hidden>
+      <span class="recent-label">Recent</span>
+      <div id="recent-list" class="recent-list"></div>
+    </nav>
+
+    <!-- Loading and error messages appear here (F4) -->
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <!-- Results: hidden until a search succeeds -->
+    <section id="results" class="results" hidden>
+
+      <!-- F3: Outfit advice, the star of the show -->
+      <article class="card outfit-card">
+        <p class="card-label">What to wear</p>
+        <p id="outfit-emoji" class="outfit-emoji"></p>
+        <p id="outfit-advice" class="outfit-advice"></p>
+      </article>
+
+      <!-- F2: Current weather -->
+      <article class="card weather-card">
+        <h2 id="place-name" class="place-name"></h2>
+        <p id="place-region" class="place-region"></p>
+
+        <!-- Emoji and short description, e.g. "☁️ Overcast" -->
+        <p class="sky">
+          <span id="weather-emoji" class="weather-emoji"></span>
+          <span id="description" class="description"></span>
+        </p>
+
+        <!-- Actual and feels-like temperatures, side by side at the same size -->
+        <div class="temps">
+          <div class="temp-block">
+            <span class="temp-label">Actual</span>
+            <span id="temperature" class="temperature"></span>
+          </div>
+          <div class="temp-block">
+            <span class="temp-label">Feels like</span>
+            <span id="feels-like" class="temperature"></span>
+          </div>
+        </div>
+
+        <dl class="details">
+          <div class="detail">
+            <dt>Humidity</dt>
+            <dd id="humidity"></dd>
+          </div>
+          <div class="detail">
+            <dt>Wind</dt>
+            <dd id="wind"></dd>
+          </div>
+          <div class="detail">
+            <dt>Rain today</dt>
+            <dd id="rain-chance"></dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- F5: 7-day forecast. Rows are added by app.js. -->
+      <article class="card forecast-card">
+        <p class="card-label">7-day forecast</p>
+        <ol id="forecast-list" class="forecast-list"></ol>
+      </article>
+
+    </section>
+
+    <footer class="footer">
+      Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+
+  </main>
+</body>
+</html>
